@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -39,7 +40,9 @@ Future<void> callPhone(String phone) async {
 Future<void> printDoc(String name, String title, List<List<String>> rows,
     {List<String>? head, List<List<String>>? table, bool sign = false, List<String>? big}) async {
   final doc = pw.Document(
-      theme: pw.ThemeData.withFont(base: await PdfGoogleFonts.cairoRegular(), bold: await PdfGoogleFonts.cairoBold()));
+      theme: pw.ThemeData.withFont(
+          base: pw.Font.ttf(await rootBundle.load('assets/fonts/Cairo-Regular.ttf')),
+          bold: pw.Font.ttf(await rootBundle.load('assets/fonts/Cairo-Bold.ttf'))));
   const grey = PdfColor.fromInt(0xFFF1F5FB), bord = PdfColor.fromInt(0xFFCCD8EA), green = PdfColor.fromInt(0xFF0B2349);
   pw.Widget cell(String t, {bool bold = false, PdfColor? bg}) => pw.Container(
       color: bg,
