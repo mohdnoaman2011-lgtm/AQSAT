@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'db.dart';
 import 'lock.dart';
 import 'util.dart';
@@ -48,7 +47,8 @@ class App extends StatelessWidget {
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(seedColor: brand, primary: brand),
           scaffoldBackgroundColor: bg,
-          textTheme: GoogleFonts.ibmPlexSansArabicTextTheme().apply(bodyColor: ink, displayColor: ink),
+          fontFamily: 'Cairo', // خط مضمّن في التطبيق (assets/fonts) ويعمل بدون إنترنت
+          textTheme: ThemeData.light().textTheme.apply(fontFamily: 'Cairo', bodyColor: ink, displayColor: ink),
         ),
         home: const Splash(),
       );
